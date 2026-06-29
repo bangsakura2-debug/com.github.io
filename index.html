@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - PT Awall Corp In Sun</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #1d4ed8;
+            --text-color: #334155;
+            --bg-light: #f8fafc;
+            --accent-color: #10b981;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* HEADER SECTION & LOGO placeholder */
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+        }
+        .logo-placeholder {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #ffffff;
+            letter-spacing: 2px;
+        }
+        .hero-banner h1 {
+            margin: 5px 0;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-banner p {
+            font-size: 16px;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 15px auto 0 auto;
+            font-style: italic;
+        }
+
+        /* QUICK INFO CONTAINER */
+        .quick-info-bar {
+            background-color: #111827;
+            color: #94a3b8;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 13px;
+            gap: 10px;
+        }
+        .quick-info-bar a {
+            color: #f1f5f9;
+            text-decoration: none;
+        }
+        
+        /* BUTTON STYLE */
+        .btn-jurnal {
+            background-color: var(--secondary-color);
+            color: white !important;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        .btn-jurnal:hover {
+            background-color: #2563eb;
+        }
+
+        /* MAIN CONTENT AREA */
+        .content-body {
+            padding: 40px;
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h3 {
+            color: var(--secondary-color);
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* GRID PORTOFOLIO BISNIS */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .portfolio-card {
+            background: var(--bg-light);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 0 6px 6px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .portfolio-card h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .portfolio-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* STRUKTUR TIM */
+        .team-section {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+        .leader-box {
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .staff-card h5 {
+            margin: 0;
+            font-size: 14px;
+            color: var(--primary-color);
+        }
+        .staff-card span {
+            font-size: 12px;
+            color: #64748b;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .staff-card p {
+            margin: 0;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        /* TABEL PROYEKSI & JURNAL KEUANGAN COMMON STYLES */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:nth-child(even) td {
+            background-color: var(--bg-light);
+        }
+        .total-row {
+            font-weight: 700;
+            background-color: #e2e8f0 !important;
+            color: #0f172a;
+        }
+
+        /* JURNAL KEUANGAN SPECIFIC STYLES */
+        .jurnal-container {
+            margin: 30px 0 50px 0;
+            background: #fff;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 6px;
+            border-top: 4px solid #1d4ed8;
+        }
+        .jurnal-header-block {
+            margin-bottom: 15px;
+        }
+        .jurnal-subtitle {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            display: block;
+        }
+        .date-location-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+        .date-location-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .input-inline-date {
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            padding: 4px 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            border-radius: 3px;
+            outline: none;
+            width: 280px;
+            text-align: right;
+        }
+        .input-inline-date:focus {
+            border-color: #1d4ed8;
+            background-color: #f0f4ff;
+        }
+        .jurnal-table {
+            font-size: 13px;
+        }
+        .jurnal-table th {
+            background-color: #475569;
+            text-transform: uppercase;
+        }
+        .jurnal-table td {
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        .summary-row {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+        .summary-row input {
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+        .tax-percent-input {
+            width: 60px !important;
+            padding: 2px 5px !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 3px;
+            font-weight: 600;
+            text-align: center;
+            background: #fff !important;
+        }
+        .total-row-jurnal {
+            background-color: #1e3a8a;
+            color: white;
+            font-weight: 700;
+        }
+        .total-row-jurnal input {
+            color: white !important;
+            font-weight: 700;
+            background: transparent !important;
+            border: none !important;
+            outline: none;
+            width: 100%;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .btn-input {
+            background-color: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-input:hover {
+            background-color: #1e3a8a;
+        }
+        .btn-download {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-download:hover {
+            background-color: #047857;
+        }
+        .btn-reset {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .btn-reset:hover {
+            background-color: #dc2626;
+        }
+        .jurnal-table input[type="text"], .jurnal-table input[type="number"], .jurnal-table input[type="date"], .jurnal-table select {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-family: inherit;
+        }
+
+        /* TESTIMONI */
+        .testimonial-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .testimonial-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            position: relative;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 13.5px;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+        .testimonial-author {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* FOOTER KANTOR UTAMA */
+        .footer-contacts {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px;
+            font-size: 14px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-contacts h4 {
+            color: white;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .footer-contacts p {
+            margin: 0 0 10px 0;
+            font-size: 13.5px;
+        }
+        .footer-contacts a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        .copyright {
+            background-color: #0b0f19;
+            text-align: center;
+            color: #475569;
+            font-size: 12px;
+            padding: 15px;
+            border-top: 1px solid #1e293b;
+        }
+        .badge-notice {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 20px;
+            border-left: 4px solid #f59e0b;
+        }
+
+        @media (max-width: 600px) {
+            .quick-info-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .content-body {
+                padding: 20px;
+            }
+            .footer-contacts {
+                padding: 20px;
+            }
+        }
+
+        /* CSS KHUSUS SAAT CETAK / DOWNLOAD PDF */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+            .action-buttons, .btn-jurnal {
+                display: none !important;
+            }
+            .date-location-box {
+                border: none !important;
+                padding: 0 !important;
+                background-color: transparent !important;
+            }
+            .input-inline-date {
+                border: none !important;
+                background-color: transparent !important;
+                padding: 0 !important;
+                text-align: right;
+            }
+            .jurnal-table input, .jurnal-table select {
+                border: none !important;
+                background: transparent !important;
+                appearance: none;
+                -webkit-appearance: none;
+            }
+            .tax-percent-input {
+                border: none !important;
+            }
+            .jurnal-table td {
+                border: 1px solid #94a3b8 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="hero-banner">
+            <div class="logo-placeholder">A</div>
+            <h1>PT. AWALL CORP IN SUN</h1>
+            <div style="font-weight: 700; color: #38bdf8; letter-spacing: 2px; margin-bottom: 5px;">ACISku</div>
+            <p>Mitra Perdagangan Besar & Broker Global Tepercaya. Menghubungkan rantai pasok domestik dan internasional secara transparan, aman, komprehensif, dan profesional berlandaskan integritas tinggi.</p>
+        </header>
+
+        <div class="quick-info-bar">
+            <div>📍 Kuningan, Jawa Barat, Indonesia</div>
+            <div>📱 WA: <a href="https://wa.me/6283853321999">0838-5332-1999</a></div>
+            <div>🌐 Tautan: <a href="https://bio.link/awallcorpinsun" target="_blank">bio.link/awallcorpinsun</a></div>
+            <div>📊 <a href="https://bangsakura2-debug.github.io/jk.github.io/" target="_blank" class="btn-jurnal">Jurnal Keuangan</a></div>
+        </div>
+
+        <div class="content-body">
+            
+            <h2>1. PENDAHULUAN</h2>
+            <h3>1.1 Latar Belakang Perusahaan</h3>
+            <p>PT Awall Corp In Sun didirikan pada tanggal 7 Juli 2018 oleh Asep Awaludin di Kabupaten Kuningan, Jawa Barat. Perusahaan ini beroperasi sebagai Perseroan Terbatas (PT) Perorangan yang bergerak secara fokus di bidang perdagangan besar serta perantara strategis (broker barang) berdasarkan balas jasa atau kontrak kerja sama (fee).</p>
+            <p>Langkah pendirian perusahaan ini didorong oleh komitmen untuk menyediakan jalur distribusi komoditas utama yang transparan, aman, dan efisien. Sebagai broker tepercaya, kami menjembatani pelaku usaha hulu (produsen/petani) dengan hilir (distributor/pabrikan), mengurangi friksi pasar, serta memastikan ekosistem transaksi berjalan secara profesional.</p>
+            
+            <h3>1.2 Filosofi & Makna Korporasi</h3>
+            <p>Identitas korporat kami terinspirasi dari esensi energi Sang Surya (Matahari) yang senantiasa menyebarkan cahayanya secara adil and merata ke seluruh penjuru jagat raya. Sesuai dengan filosofi tersebut, PT. Awall Corp In Sun berkomitmen untuk menjadi wadah usaha yang kokoh sebagai pilar pembekalan kebutuhan harian dan industri para mitra kami secara merata, profesional, dan berkelanjutan.</p>
+
+            <h2>2. VISI, MISI & TUJUAN STRATEGIS</h2>
+            <h3>2.1 Visi Perusahaan</h3>
+            <p>Menjadi perusahaan broker terkemuka di Indonesia dalam industri perdagangan barang yang tepercaya, berintegritas tinggi, dan inovatif, serta mampu memberikan nilai tambah jangka panjang yang optimal bagi klien dan seluruh pemangku kepentingan.</p>
+            
+            <h3>2.2 Misi Perusahaan</h3>
+            <ul>
+                <li>Memfasilitasi transaksi perdagangan komoditas secara aman, transparan, dan efisien.</li>
+                <li>Membangun hubungan kemitraan yang harmonis dan inklusif dengan semua pihak dalam ekosistem bisnis.</li>
+                <li>Menyediakan layanan prima berbasis solusi digital perdagangan yang adaptif.</li>
+                <li>Berkontribusi aktif dalam mewujudkan tata kelola perdagangan yang adil.</li>
+            </ul>
+
+            <h3>2.3 Sasaran Utama (Corporate Goals)</h3>
+            <ul>
+                <li>Meningkatkan kelancaran dan efisiensi rantai pasok komoditas di pasar domestik.</li>
+                <li>Memosisikan diri sebagai pilihan perantara utama (Broker of Choice) tepercaya bagi korporasi skala nasional.</li>
+                <li>Mencapai pertumbuhan berkelanjutan dengan target peningkatan pendapatan tahunan yang konsisten.</li>
+                <li>Memperluas kemitraan strategis global guna mendukung kelancaran ekspor-impor komoditas dasar.</li>
+            </ul>
+
+            <h2>3. PORTOFOLIO BISNIS & SEKTOR KOMODITAS</h2>
+            <p>PT. Awall Corp In Sun mengelola portofolio perdagangan dan keperantaraan di berbagai sektor komoditas strategis guna memenuhi kebutuhan komersial maupun manufaktur massal:</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <h4>Broker Bahan Baku Pertanian</h4>
+                    <p>Menghubungkan kelompok tani lokal dan produsen utama dengan jaringan distributor nasional serta retailer pangan berskala besar secara langsung.</p>
+                </div>
+                <div class="portfolio-card">
+                    <h4>Sektor Industri Kimia</h4>
+                    <p>Pengadaan bahan kimia dasar khusus komersial yang tersertifikasi aman untuk mendukung pemenuhan spesifikasi teknis berbagai sektor manufaktur.</p>
+                </div>
+                <div class="portfolio-card">
+                    <h4>Perdagangan Hewan Hidup</h4>
+                    <p>Memfasilitasi manajemen transaksi, pengadaan, dan distribusi hewan ternak komersial secara legal, amanah, dan transparan.</p>
+                </div>
+                <div class="portfolio-card">
+                    <h4>Suplai Bahan Bangunan & Konstruksi</h4>
+                    <p>Menghubungkan produsen semen, baja, beton, dan material utama langsung ke kontraktor umum serta perusahaan pengembang perumahan (developer).</p>
+                </div>
+                <div class="portfolio-card">
+                    <h4>Pasokan Bahan Baku Tekstil</h4>
+                    <p>Menyediakan akses rantai pasok impor dan domestik untuk berbagai jenis kain berkualitas tinggi guna memenuhi kebutuhan industri garmen berskala besar.</p>
+                </div>
+                <div class="portfolio-card">
+                    <h4>Perlengkapan Rumah Tangga</h4>
+                    <p>Penyediaan dan distribusi aneka perabot rumah tangga praktis yang diintegrasikan melalui ekosistem marketplace serta jaringan keagenan digital.</p>
+                </div>
+            </div>
+
+            <h2>4. ANALISIS & STRATEGI PASAR</h2>
+            <h3>4.1 Segmentasi Pasar</h3>
+            <p>Kami mengklasifikasikan fokus penetrasi pasar ke dalam empat pilar sektor utama:</p>
+            <ul>
+                <li><strong>Sektor Agrobisnis:</strong> Petani, pengumpul, dan jaringan ritel pangan modern.</li>
+                <li><strong>Sektor Peternakan:</strong> Rumah potong hewan dan pedagang ternak komersial.</li>
+                <li><strong>Sektor Industri:</strong> Pabrik tekstil, industri garmen, dan manufaktur kimia dasar.</li>
+                <li><strong>Sektor Konstruksi:</strong> Kontraktor infrastruktur serta pengembang properti.</li>
+            </ul>
+
+            <h3>4.2 Strategi Pemasaran Digital</h3>
+            <p>Pemasaran dan jangkauan operasional diperluas menggunakan metode modern:</p>
+            <ul>
+                <li><strong>Digital Marketing:</strong> Optimalisasi visibilitas digital korporasi melalui Search Engine Optimization (SEO) dan media sosial resmi.</li>
+                <li><strong>Penawaran Eksklusif:</strong> Penerapan program insentif komersial khusus untuk menarik kemitraan jangka panjang baru.</li>
+                <li><strong>Rangkaian Agen:</strong> Kolaborasi erat dengan jaringan agen lokal serta perwakilan global.</li>
+            </ul>
+
+            <h3>4.3 Layanan Pelanggan & Mitigasi Risiko Usaha</h3>
+            <p>Perusahaan memberikan prioritas tinggi pada aspek kepuasan mitra melalui penyediaan Tim Support yang Responsif yang siap menangani dinamika operasional di lapangan dengan cepat. Implementasi platform Customer Relationship Management (CRM) yang terintegrasi memastikan transparansi komunikasi terjaga di setiap tahapan transaksi.</p>
+            <p>Dalam mengelola risiko perdagangan, PT. Awall Corp In Sun menerapkan analisis pasar yang mendalam untuk memitigasi fluktuasi harga komoditas serta memastikan seluruh aktivitas kepatuhan hukum tunduk penuh pada regulasi perdagangan nasional dan internasional yang berlaku.</p>
+
+            <h2>5. STRUKTUR ORGANISASI & MANAJEMEN INTERNAL</h2>
+            <p>PT. Awall Corp In Sun dikelola oleh tim profesional yang berdedikasi tinggi dalam memastikan tata kelola administrasi, keuangan, dan operasional berjalan secara ekselen:</p>
+            
+            <div class="team-section">
+                <div class="leader-box">
+                    <h4 style="margin: 0; font-size: 16px; color: var(--primary-color);">PENDIRI & DIREKTUR UTAMA (PEMEGANG SAHAM TUNGGAL)</h4>
+                    <h3 style="margin: 5px 0 0 0; font-size: 18px;">Asep Awaludin</h3>
+                    <p style="margin: 5px 0 0 0; font-size: 13px; color: #475569;">Memegang kendali penuh atas perumusan kebijakan taktis perusahaan, tata kelola keuangan makro, pengawasan operasional, serta penentu arah ekspansi strategis korporasi.</p>
+                </div>
+                
+                <div class="staff-grid">
+                    <div class="staff-card">
+                        <h5>Alik Maulana Syaban</h5>
+                        <span>OPERASIONAL</span>
+                        <p>Bertanggung jawab atas kelancaran teknis harian, koordinasi rantai pasok logistik, serta memastikan implementasi proyek berjalan sesuai jadwal kerja.</p>
+                    </div>
+                    <div class="staff-card">
+                        <h5>Yusuf Kamaludin</h5>
+                        <span>KEUANGAN & PAJAK</span>
+                        <p>Mengatur sirkulasi arus kas (cash flow) internal, sistem pembukuan, kepatuhan laporan perpajakan, serta analisis profitabilitas bisnis.</p>
+                    </div>
+                    <div class="staff-card">
+                        <h5>Lilis Intan Iklima</h5>
+                        <span>ADMINISTRASI & LEGALITAS</span>
+                        <p>Mengelola seluruh kearsipan dokumen korporasi, legalitas kontrak kerja sama, administrasi surat-menyurat resmi, serta penyusunan laporan berkala.</p>
+                    </div>
+                    <div class="staff-card">
+                        <h5>Lita Ronita Fajarwati</h5>
+                        <span>PEMASARAN DIGITAL</span>
+                        <p>Mengembangkan strategi promosi digital, mengelola portofolio jasa broker di pasar elektronik, serta bertanggung jawab memperluas akuisisi klien.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>6. PROYEKSI KEUANGAN KORPORAT</h2>
+            <p>Berikut adalah proyeksi rencana finansial jangka menengah perusahaan dalam jangka waktu 3 tahun anggaran operasional, dengan asumsi modal awal permulaan senilai Rp 30.000.000 dan pengeluaran operasional tahunan konstan (termasuk alokasi kompensasi staf) sebesar Rp 150.000.000:</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tahun Operasi</th>
+                            <th>Pemasukan (Rp)</th>
+                            <th>Pengeluaran Operasional (Rp)</th>
+                            <th>Keuntungan Bersih (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tahun Ke-1</td>
+                            <td>500.000.000</td>
+                            <td>150.000.000</td>
+                            <td>350.000.000</td>
+                        </tr>
+                        <tr>
+                            <td>Tahun Ke-2</td>
+                            <td>700.000.000</td>
+                            <td>150.000.000</td>
+                            <td>550.000.000</td>
+                        </tr>
+                        <tr>
+                            <td>Tahun Ke-3</td>
+                            <td>900.000.000</td>
+                            <td>150.000.000</td>
+                            <td>750.000.000</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td>TOTAL AKUMULASI</td>
+                            <td>2.100.000.000</td>
+                            <td>450.000.000</td>
+                            <td>1.650.000.000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="jurnal-container">
+                <form id="jurnalForm">
+                    <div class="jurnal-header-block">
+                        <span class="jurnal-subtitle">Jurnal Pembukuan Internal Komisi & Intermediasi Komoditas (KBLI 46100)</span>
+                    </div>
+                    
+                    <p style="font-size: 12px; color: #64748b; margin-top:-5px; margin-bottom: 20px;">
+                        Sistem pencatatan pendapatan komisi keagenan, broker barang, makelar, dan aktivitas intermediasi kontrak transaksi pihak ketiga.
+                    </p>
+                    
+                    <div class="date-location-container">
+                        <div class="date-location-box">
+                            <span>📍</span>
+                            <input type="text" id="auto-date-input" class="input-inline-date" placeholder="Tempat, Hari, DD Bulan YYYY">
+                        </div>
+                    </div>
+                    
+                    <table class="jurnal-table">
+                        <thead>
+                            <tr>
+                                <th width="12%">Tanggal</th>
+                                <th width="18%">No. Referensi</th>
+                                <th width="34%">Akun / Jenis Pendapatan Jasa Kontrak</th>
+                                <th width="18%">Debet (Rp)</th>
+                                <th width="18%">Kredit (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jurnal-body">
+                            <tr>
+                                <td><input type="date" value="2018-06-28"></td>
+                                <td><input type="text" placeholder="REF-46100-001"></td>
+                                <td>
+                                    <select>
+                                        <option selected>Kas / Bank (Penerimaan Komisi Agen)</option>
+                                        <option>Piutang Komisi Intermediasi - Pihak Ketiga</option>
+                                        <option>Pendapatan Jasa Digital Sertifikat Halal</option>
+                                        <option>Pendapatan Jasa Digital Pembuatan Website, Android dan iOS</option>
+                                        <option>Pendapatan Jasa Broker Barang Elektronik & Mesin</option>
+                                        <option>Pendapatan Jasa Broker Komoditas Pertanian</option>
+                                        <option>Pendapatan Jasa Agen Tekstil & Barang Kulit</option>
+                                        <option>Pendapatan Komisi Rumah Pelelangan Resmi</option>
+                                        <option>Pendapatan Jasa Agen Konstruksi Bahan Bangunan</option>
+                                        <option>Pendapatan Jasa Broker Komoditas Peternakan & Perikanan</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" class="input-debet" placeholder="0" oninput="hitungOtomatis()"></td>
+                                <td><input type="number" class="input-kredit" placeholder="0" oninput="hitungOtomatis()"></td>
+                            </tr>
+                            <tr>
+                                <td><input type="date" value="2018-06-28"></td>
+                                <td><input type="text" placeholder="REF-46100-002"></td>
+                                <td>
+                                    <select>
+                                        <option>Kas / Bank (Penerimaan Komisi Agen)</option>
+                                        <option selected>Piutang Komisi Intermediasi - Pihak Ketiga</option>
+                                        <option>Pendapatan Jasa Digital Sertifikat Halal</option>
+                                        <option>Pendapatan Jasa Digital Pembuatan Website, Android dan iOS</option>
+                                        <option>Pendapatan Jasa Broker Barang Elektronik & Mesin</option>
+                                        <option>Pendapatan Jasa Broker Komoditas Pertanian</option>
+                                        <option>Pendapatan Jasa Agen Tekstil & Barang Kulit</option>
+                                        <option>Pendapatan Komisi Rumah Pelelangan Resmi</option>
+                                        <option>Pendapatan Jasa Agen Konstruksi Bahan Bangunan</option>
+                                        <option>Pendapatan Jasa Broker Komoditas Peternakan & Perikanan</option>
+                                    </select>
+                                </td>
+                                <td><input type="number" class="input-debet" placeholder="0" oninput="hitungOtomatis()"></td>
+                                <td><input type="number" class="input-kredit" placeholder="0" oninput="hitungOtomatis()"></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="summary-row">
+                                <td colspan="3" style="text-align: right; padding-right: 15px;">SUB TOTAL :</td>
+                                <td><input type="number" id="subtotal-debet" value="0" readonly></td>
+                                <td><input type="number" id="subtotal-kredit" value="0" readonly></td>
+                            </tr>
+                            <tr class="summary-row">
+                                <td colspan="3" style="text-align: right; padding-right: 15px;">
+                                    PAJAK (<input type="number" id="tarif-pajak" class="tax-percent-input" value="11" oninput="hitungOtomatis()">%) :
+                                </td>
+                                <td><input type="number" id="pajak-debet" value="0" readonly></td>
+                                <td><input type="number" id="pajak-kredit" value="0" readonly></td>
+                            </tr>
+                            <tr class="total-row-jurnal">
+                                <td colspan="3" style="text-align: right; padding-right: 15px;">TOTAL AKHIR :</td>
+                                <td><input type="number" id="total-debet" value="0" readonly></td>
+                                <td><input type="number" id="total-kredit" value="0" readonly></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="btn-input" onclick="tambahBaris()">➕ Tambah Baris</button>
+                        <button type="button" class="btn-download" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+                        <button type="button" class="btn-reset" onclick="resetJurnal()">🔄 Reset Form</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="badge-notice">
+                💡 INFORMASI REGULASI (KBLI 46100): Mencakup usaha agen, pialang, komisioner, makelar, dan broker perdagangan besar yang mempertemukan penjual dan pembeli atas dasar balas jasa (fee) atau kontrak, baik domestik maupun pasar ekspor.
+            </div>
+
+            <h2>7. TESTIMONI MITRA STRATEGIS</h2>
+            <div class="testimonial-container">
+                <div class="testimonial-card">
+                    <p>"Kerja sama dengan PT Awall Corp In Sun sangat membantu kelancaran suplai komoditas kami. Selaku perantara, mereka sangat transparan mengenai harga dan fee sehingga ekosistem bisnis menjadi sehat dan saling percaya."</p>
+                    <div class="testimonial-author">— Direktur Operasional Manufaktur Tekstil Domestik</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Respon tim sangat cepat dalam mitigasi risiko logistik pangan di lapangan. Sangat direkomendasikan sebagai mitra broker tepercaya nasional."</p>
+                    <div class="testimonial-author">— Perwakilan Gabungan Kelompok Tani Utama</div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="footer-contacts">
+            <div>
+                <h4>Kantor Utama</h4>
+                <p>PT Awall Corp In Sun (ACISku)</p>
+                <p>Kabupaten Kuningan, Jawa Barat</p>
+                <p>Indonesia</p>
+            </div>
+            <div>
+                <h4>Hubungi Kami</h4>
+                <p>WhatsApp: <a href="https://wa.me/6283853321999">0838-5332-1999</a></p>
+                <p>Ekosistem Tautan Resmi: <a href="https://bio.link/awallcorpinsun" target="_blank">bio.link/awallcorpinsun</a></p>
+            </div>
+            <div>
+                <h4>Legalitas & Kepatuhan</h4>
+                <p>Jenis Badan Hukum: Perseroan Terbatas (PT) Perorangan</p>
+                <p>KBLI Utama: 46100 (Perdagangan Besar Atas Dasar Balas Jasa atau Kontrak)</p>
+                <p>SK Kemenkumham: [Terlampir]</p>
+                <p>NIB: [Terlampir]</p>
+                <p>NPWP: [Terlampir]</p>
+            </div>
+        </footer>
+        <div class="copyright">
+            &copy; 2018 PT Awall Corp In Sun. All Rights Reserved. Hak Cipta Dilindungi Undang-Undang.
+        </div>
+    </div>
+
+    <script>
+        function formatHariTanggal() {
+            const pilihanHari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const pilihanBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            
+            const hariIni = new Date();
+            const namaHari = pilihanHari[hariIni.getDay()];
+            const tanggal = hariIni.getDate();
+            const namaBulan = pilihanBulan[hariIni.getMonth()];
+            const tahun = hariIni.getFullYear();
+            
+            return `Kuningan, ${namaHari}, ${tanggal} ${namaBulan} ${tahun}`;
+        }
+
+        document.getElementById('auto-date-input').value = formatHariTanggal();
+
+        function hitungOtomatis() {
+            let totalDebetRaw = 0;
+            let totalKreditRaw = 0;
+            
+            const barisDebet = document.querySelectorAll('.input-debet');
+            const barisKredit = document.querySelectorAll('.input-kredit');
+            
+            barisDebet.forEach(input => {
+                const nilai = parseFloat(input.value) || 0;
+                totalDebetRaw += nilai;
+            });
+            
+            barisKredit.forEach(input => {
+                const nilai = parseFloat(input.value) || 0;
+                totalKreditRaw += nilai;
+            });
+            
+            document.getElementById('subtotal-debet').value = totalDebetRaw;
+            document.getElementById('subtotal-kredit').value = totalKreditRaw;
+            
+            const persenPajak = parseFloat(document.getElementById('tarif-pajak').value) || 0;
+            
+            const nominalPajakDebet = Math.round(totalDebetRaw * (persenPajak / 100));
+            const nominalPajakKredit = Math.round(totalKreditRaw * (persenPajak / 100));
+            
+            document.getElementById('pajak-debet').value = nominalPajakDebet;
+            document.getElementById('pajak-kredit').value = nominalPajakKredit;
+            
+            document.getElementById('total-debet').value = totalDebetRaw + nominalPajakDebet;
+            document.getElementById('total-kredit').value = totalKreditRaw + nominalPajakKredit;
+        }
+
+        function tambahBaris() {
+            const tabelBody = document.getElementById('jurnal-body');
+            const barisBaru = document.createElement('tr');
+            
+            const objekTanggal = new Date();
+            const formatTanggal = objekTanggal.toISOString().split('T')[0];
+            
+            const jumlahBaris = tabelBody.children.length + 1;
+            const refPadded = String(jumlahBaris).padStart(3, '0');
+            
+            barisBaru.innerHTML = `
+                <td><input type="date" value="${formatTanggal}"></td>
+                <td><input type="text" placeholder="REF-46100-${refPadded}"></td>
+                <td>
+                    <select>
+                        <option>Kas / Bank (Penerimaan Komisi Agen)</option>
+                        <option>Piutang Komisi Intermediasi - Pihak Ketiga</option>
+                        <option>Pendapatan Jasa Digital Sertifikat Halal</option>
+                        <option>Pendapatan Jasa Digital Pembuatan Website, Android dan iOS</option>
+                        <option>Pendapatan Jasa Broker Barang Elektronik & Mesin</option>
+                        <option selected>Pendapatan Jasa Broker Komoditas Pertanian</option>
+                        <option>Pendapatan Jasa Agen Tekstil & Barang Kulit</option>
+                        <option>Pendapatan Komisi Rumah Pelelangan Resmi</option>
+                        <option>Pendapatan Jasa Agen Konstruksi Bahan Bangunan</option>
+                        <option>Pendapatan Jasa Broker Komoditas Peternakan & Perikanan</option>
+                    </select>
+                </td>
+                <td><input type="number" class="input-debet" placeholder="0" oninput="hitungOtomatis()"></td>
+                <td><input type="number" class="input-kredit" placeholder="0" oninput="hitungOtomatis()"></td>
+            `;
+            
+            tabelBody.appendChild(barisBaru);
+            hitungOtomatis();
+        }
+
+        function resetJurnal() {
+            if(confirm("Apakah Anda yakin ingin mengosongkan seluruh input jurnal pembukuan harian?")) {
+                document.getElementById('jurnalForm').reset();
+                const tabelBody = document.getElementById('jurnal-body');
+                
+                tabelBody.innerHTML = `
+                    <tr>
+                        <td><input type="date" value="2018-06-28"></td>
+                        <td><input type="text" placeholder="REF-46100-001"></td>
+                        <td>
+                            <select>
+                                <option selected>Kas / Bank (Penerimaan Komisi Agen)</option>
+                                <option>Piutang Komisi Intermediasi - Pihak Ketiga</option>
+                                <option>Pendapatan Jasa Digital Sertifikat Halal</option>
+                                <option>Pendapatan Jasa Digital Pembuatan Website, Android dan iOS</option>
+                                <option>Pendapatan Jasa Broker Barang Elektronik & Mesin</option>
+                                <option>Pendapatan Jasa Broker Komoditas Pertanian</option>
+                                <option>Pendapatan Jasa Agen Tekstil & Barang Kulit</option>
+                                <option>Pendapatan Komisi Rumah Pelelangan Resmi</option>
+                                <option>Pendapatan Jasa Agen Konstruksi Bahan Bangunan</option>
+                                <option>Pendapatan Jasa Broker Komoditas Peternakan & Perikanan</option>
+                            </select>
+                        </td>
+                        <td><input type="number" class="input-debet" placeholder="0" oninput="hitungOtomatis()"></td>
+                        <td><input type="number" class="input-kredit" placeholder="0" oninput="hitungOtomatis()"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="date" value="2018-06-28"></td>
+                        <td><input type="text" placeholder="REF-46100-002"></td>
+                        <td>
+                            <select>
+                                <option>Kas / Bank (Penerimaan Komisi Agen)</option>
+                                <option selected>Piutang Komisi Intermediasi - Pihak Ketiga</option>
+                                <option>Pendapatan Jasa Digital Sertifikat Halal</option>
+                                <option>Pendapatan Jasa Digital Pembuatan Website, Android dan iOS</option>
+                                <option>Pendapatan Jasa Broker Barang Elektronik & Mesin</option>
+                                <option>Pendapatan Jasa Broker Komoditas Pertanian</option>
+                                <option>Pendapatan Jasa Agen Tekstil & Barang Kulit</option>
+                                <option>Pendapatan Komisi Rumah Pelelangan Resmi</option>
+                                <option>Pendapatan Jasa Agen Konstruksi Bahan Bangunan</option>
+                                <option>Pendapatan Jasa Broker Komoditas Peternakan & Perikanan</option>
+                            </select>
+                        </td>
+                        <td><input type="number" class="input-debet" placeholder="0" oninput="hitungOtomatis()"></td>
+                        <td><input type="number" class="input-kredit" placeholder="0" oninput="hitungOtomatis()"></td>
+                    </tr>
+                `;
+                document.getElementById('auto-date-input').value = formatHariTanggal();
+                hitungOtomatis();
+            }
+        }
+    </script>
+</body>
+</html>
